@@ -196,6 +196,28 @@ void _EXIT ProgramExit(void)
 </p>
 Settings: P = 30, M = 5, R = 0,8, Q = 0,5, OutDeltaMax/Min = 400
 
+## Diagnostics and Error Codes
+
+### Status Codes
+
+| StatusID | Meaning | Block reaction |
+| :--- | :--- | :--- |
+| `0` | No error | Normal operation |
+| `-1083179008` | Null pointer `SetValue` or `OutRespAct0` | `Error = 1`, `Active = 0`, `Out` is not changed |
+| `-1083179007` | Singular Hessian – increase `OutMoveSuppression` | `Error = 1`, `Active = 0` |
+| `-1083179006` | Invalid parameters (weights, control or rate limits) | `Error = 1`, `Active = 0` |
+
+After the cause has been removed, the error is cleared at the next call (the block evaluates the error in every cycle). On an error, the control action is not computed; in such a case, the application program has to ensure a safe state of the drive.
+
+## Limitations of the Implementation
+
+* **Single instance.** The working arrays are `static`, so several instances (or calls from several tasks with different priorities) would influence each other. If more instances are needed, the matrices have to be moved into the `Internal` structure (requires modifying `Types.typ`).
+* **Horizon & model sizes.** Control horizon $M \le 50$, prediction horizon $P \le 200$, model length of `400` samples, and history of `199` increments (the model has to settle within $\approx 200$ samples).
+* **Unused parameters and outputs.** `OutSamplesMerge`, `ActMax`, `ActMin`, `ActSlackWeight`, `OutSlackWeight`, and outputs `Slack`, `ConditionNr` are not used.
+* **Sampling period.** The sampling period of the model must correspond to the controller period; the block cannot check this automatically.
+* **Matrix updates.** Matrices $\mathbf{H}$, $\mathbf{E}$, and $\mathbf{P}$ are updated only when `Update` is triggered. Changing the model at runtime without `Update` affects the free response, but not the internal controller gains.
+* **Execution time at `Update`.** The precomputation of the matrices (up to $\approx 14 M^3$ operations) is a one-off computational load that may exceed the task cycle time for large $M$. Therefore, `Update` should not be triggered during time-critical cycles.
+
 ## Related Libraries
 
 * **[DMCsisoM](https://github.com/jozoh-plc/DMCsisoM)** – Multi-Instance SISO DMC library
