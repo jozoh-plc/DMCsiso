@@ -91,6 +91,16 @@ The order is important: in the planned mode the array is shifted and refilled **
 * **Immediate change** is simple and has no latency: for the controller a change of the reference is a step at the current instant. For large steps and small rate limits it reaches the target fastest from the instant of the command.
 * **Planned change** adds latency between the command and the controller input, but the controller uses it for a smoother rise and for reaching the target at the instant of the reference change, provided the horizons are sufficient. It is suitable for profiles known in advance (ramps, positioning, synchronization). Writing to an index $i_w < 199$ shortens the latency; $i_w$ is then chosen from the interval $[P - 1, 199]$.
 
+**Immediate and Planned Change**
+
+Fig. 4 compares the two modes of specifying the reference with the basic setting; Tab. 9 summarizes the results.
+
+<p align="center">
+  <img src="docs/planned_vs_immediate operations.png" alt="Setpoint step: immediate and planned change" width="604"><br>
+  <em>Figure 4. Setpoint step: immediate and planned change of the reference (values in controller cycles).</em>
+</p>
+
+
 ### Complete Calling Example
 
 Appendix A contains a complete example of the task. The essential part of the cyclic program:
