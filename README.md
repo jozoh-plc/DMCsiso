@@ -45,12 +45,12 @@ END_VAR
 
 The model is obtained by identifying the step response of the process (by a step on the input or by estimation from measurements) with the sampling period $T_s$ equal to the controller period. The following rules apply when building it:
 
-* The first element `OutRespAct0[0]` corresponds to $s_0 = 0$ and the second one, $s_1$, is the effect of the control action in the next sample (convention Eq. 2.2); if the process has a transport delay, the first several values are zero.
+* The first element `OutRespAct0[0]` corresponds to $s_0 = 0$ and the second one, $s_1$, is the effect of the control action in the next sample (convention Eq. ```c s_0=0,  s_n=s_(N-1)  "for" n≥N ```); if the process has a transport delay, the first several values are zero.
 * After settling ($n \ge N_h \approx 200$) the values should be constant; if possible, fill the rest of the array with the last value.
 * The response is expressed in units of the controlled variable per unit of the control action, in the same units as `ActValue`, `Out` and `SetValue`.
 * If the impulse response is available, set `FIRModel = TRUE`.
 
-For simulation purposes a first-order model is generated according to Eq. (2.5):
+For simulation purposes a first-order model is generated according to Eq.: ```c s_n=b (1+a+⋯+a^(n-1) )=b (1-a^n)/(1-a),  K_p=(lim)┬(n→∞) s_n=b/(1-a)``` .
 
 ```c
 double a = 0.92563990, b = 0.07416763, s = 0.0;
@@ -84,7 +84,7 @@ if (planned_trajectory)            /* planned change: shift and write to the end
 }
 ```
 
-The order is important: in the planned mode the array is shifted and refilled **after** the block call, as described by Eq. (2.30). In the immediate mode the array is filled **before** the call. If `CycleFactor > 1` is used, the shift in the planned mode should be performed only in the cycles in which the controller was actually recomputed.
+The order is important: in the planned mode the array is shifted and refilled **after** the block call, as described by Eq. ```c "SetValue" [i](k)=w_cmd (k-1-(i_w-i)),  i=0,…,i_w ```. In the immediate mode the array is filled **before** the call. If `CycleFactor > 1` is used, the shift in the planned mode should be performed only in the cycles in which the controller was actually recomputed.
 
 **Choice of the mode:**
 
@@ -93,11 +93,11 @@ The order is important: in the planned mode the array is shifted and refilled **
 
 **Immediate and Planned Change**
 
-Fig. 4 compares the two modes of specifying the reference with the basic setting; Tab. 9 summarizes the results.
+Fig. 1 compares the two modes of specifying the reference with the basic setting.
 
 <p align="center">
   <img src="docs/planned_vs_immediate operations.png" alt="Setpoint step: immediate and planned change" width="604"><br>
-  <em>Figure 4. Setpoint step: immediate and planned change of the reference (values in controller cycles).</em>
+  <em>Figure 1. Setpoint step: immediate and planned change of the reference (values in controller cycles).</em>
 </p>
 
 
