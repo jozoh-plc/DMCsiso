@@ -12,6 +12,7 @@ It is compatible with old one Function block MTMpcSisoLite (AS4).
 * **Architecture:** Single-instance (designed for standalone control loops)
 * **QP solver:**  Hildreth’s solution of quadratic programming
 * **Target Platform:** B&R Automation Studio 6
+* **Compatibility:** Based on the `MTMpcSisoLite` structure of the **Expert Controller Design** library, usable for projects converted to AS6.
 *  **Programming language:** ANSI C
 
 ## Installation
