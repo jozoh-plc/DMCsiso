@@ -200,7 +200,7 @@ Settings: P = 30, M = 5, R = 0,8, Q = 0,5, OutDeltaMax/Min = 400
 
 ### Status Codes
 
-| StatusID | Meaning | Block reaction |
+| StatusID (different to AS4) | Meaning | Block reaction |
 | :--- | :--- | :--- |
 | `0` | No error | Normal operation |
 | `-1083179008` | Null pointer `SetValue` or `OutRespAct0` | `Error = 1`, `Active = 0`, `Out` is not changed |
