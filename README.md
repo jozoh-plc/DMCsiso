@@ -131,7 +131,6 @@ mpc01.OutReference = u;                /* actual control action from the previou
 
 MTMpcSisoLite(&mpc01);
 
-mpc01.Update = 0;
 u = mpc01.Out;
 ```
 
