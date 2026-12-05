@@ -139,5 +139,5 @@ Settings: P = 30, M = 5, R = 0,8, Q = 0,5, OutDeltaMax/Min = 400
 
 ## Related Libraries
 
-* **[DMCsisoM](https://github.com)** – Multi-Instance SISO DMC library
-* **[DMCmimoM](https://github.com)** – Multi-Instance MIMO DMC library
+* **[DMCsisoM](https://github.com/jozoh-plc/DMCsisoM)** – Multi-Instance SISO DMC library
+* **[DMCmimoM](https://github.com/jozoh-plc/DMCmimoM)** – Multi-Instance MIMO DMC library
