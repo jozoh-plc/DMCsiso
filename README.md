@@ -121,7 +121,7 @@ void _INIT ProgramInit(void)
 	mpc02.Enable = 1; 
 	mpc02.Update = 1;
 
-  for (i = 0; i < 400; i++) {
+    for (i = 0; i < 400; i++) {
 		f0y[i] = s; s = a * s + b; 
 	}   /* s0 = 0, s1 = b, ... */
 
@@ -154,7 +154,24 @@ void _INIT ProgramInit(void)
 ```c
 void _CYCLIC ProgramCyclic(void)
 {
- /* controller */
+	/* reference over the horizon */
+	if (!traj_init || planned_trajectory != planned_trajectory_old)
+	{
+		for (i = 0; i < 200; i++) SetTrajectory[i] = w;
+		traj_init = 1;
+	}
+	planned_trajectory_old = planned_trajectory;
+	if (!planned_trajectory)
+		for (i = 0; i < 200; i++) SetTrajectory[i] = w;
+	
+	/* planned change: shift and write to the end of the array */
+	if (planned_trajectory)
+	{
+		for (i = 0; i < 199; i++) SetTrajectory[i] = SetTrajectory[i + 1];
+		SetTrajectory[199] = w;
+	}
+
+   /* controller */
 	mpc02.ActValue     = y;
 	mpc02.OutReference = u;
 	MTMpcSisoMulti(&mpc02);
