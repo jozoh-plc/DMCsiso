@@ -215,7 +215,7 @@ After the cause has been removed, the error is cleared at the next call (the blo
 * **Horizon & model sizes.** Control horizon $M \le 50$, prediction horizon $P \le 200$, model length of `400` samples, and history of `199` increments (the model has to settle within $\approx 200$ samples).
 * **Unused parameters and outputs.** `OutSamplesMerge`, `ActMax`, `ActMin`, `ActSlackWeight`, `OutSlackWeight`, and outputs `Slack`, `ConditionNr` are not used.
 * **Sampling period.** The sampling period of the model must correspond to the controller period; the block cannot check this automatically.
-* **Matrix updates.** Matrices $\mathbf{H}$, $\mathbf{E}$, and $\mathbf{P}$ are updated only when `Update` is triggered. Changing the model at runtime without `Update` affects the free response, but not the internal controller gains.
+* **Matrix updates.** Ransk of matrices $\mathbf{H}$, $\mathbf{E}$, and $\mathbf{P}$ are updated only when `Update` is triggered. Changing the model at runtime without `Update` affects the free response, but not the internal controller gains.
 * **Execution time at `Update`.** The precomputation of the matrices (up to $\approx 14 M^3$ operations) is a one-off computational load that may exceed the task cycle time for large $M$. Therefore, `Update` should not be triggered during time-critical cycles.
 
 ## Related Libraries
