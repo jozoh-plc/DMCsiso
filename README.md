@@ -6,9 +6,11 @@ It is compatible with old one Function block MTMpcSisoLite (AS4).
 
 ## Overview
 
+* **MPC Algorithm Type:** Dynamic Matrix Control - DMC
+* **Cost functon:**  $$J(\mathbf{x}) = Q \sum_{j=1}^{P} \left[ \hat{y}(k+j \mid k) - w(k+j) \right]^2 + R \sum_{i=0}^{M-1} \Delta u(k+i)^2$$
 * **Control Type:** SISO (1 manipulated variable, 1 controlled variable)
 * **Architecture:** Single-instance (designed for standalone control loops)
-* **QP solver**  Hildreth’s solution of quadratic programming
+* **QP solver:**  Hildreth’s solution of quadratic programming
 * **Target Platform:** B&R Automation Studio 6
 
 ## Installation
