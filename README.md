@@ -135,6 +135,7 @@ u = mpc01.Out;
   <img src="docs/AS6_trace.png" alt="Setpoint step: planned change" width="523"><br>
   <em>Figure 2. Setpoint step: planned change of the reference (values in controller cycles).</em>
 </p>
+Settings: P = 30, M = 5, R = 0,8, Q = 0,5, OutDeltaMax/Min = 400
 
 ## Related Libraries
 
