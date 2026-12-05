@@ -22,6 +22,11 @@ It is compatible with old one Function block MTMpcSisoLite (AS4).
 3. Open your project in **B&R Automation Studio 6**.
 4. In the *Logical View*, right-click on **Libraries** and select **Import Library** (from folder or `.zip`).
 
+<p align="center">
+  <img src="docs/install_library.png" alt="ADD lib to the folder Libraries in AS6" width="691"><br>
+  <em>Adding the library - unzip and rename folder to DMCsiso.</em>
+</p>
+
 ## Using the Library
 
 ### Adding the Library to a Project
