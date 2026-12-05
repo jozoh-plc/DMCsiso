@@ -130,6 +130,11 @@ u = mpc01.Out;
 
 `Update` is set to `1` at start-up and cleared after the first call; when horizons, weights or limits are changed, it is set to `1` again for one cycle.
 
+**Result**
+<p align="center">
+  <img src="docs/AS6_trace.png" alt="Setpoint step: planned change" width="523"><br>
+  <em>Figure 2. Setpoint step: planned change of the reference (values in controller cycles).</em>
+</p>
 
 ## Related Libraries
 
