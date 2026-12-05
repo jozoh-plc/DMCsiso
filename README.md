@@ -23,11 +23,12 @@ It is compatible with old one Function block MTMpcSisoLite (AS4).
 4. In the *Logical View*, right-click on **Libraries** and select **Import Library** (from folder or `.zip`).
 
 <p align="center">
-  <img src="docs/install_library.png" alt="ADD lib to the folder Libraries in AS6" width="691"><br>
+  <img src="docs/import_library.png" alt="ADD lib to the folder Libraries in AS6" width="691"><br>
   <em>Adding the library - unzip and rename folder to DMCsiso.</em>
 </p>
 
 ## Using the Library
+Implementation in ANSI C.
 
 ### Adding the Library to a Project
 
