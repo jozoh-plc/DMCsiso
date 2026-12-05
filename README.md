@@ -113,39 +113,39 @@ Fig. 1 compares the two modes of specifying the reference with the basic setting
 
 ### Complete Calling Example
 
-Appendix A contains a complete example of the task. The essential part of the init program:
+Appendix A contains a complete example of the task. The essential part of the program:
 
 ```c
 void _INIT ProgramInit(void)
 {
-	mpc02.Enable = 1; 
-	mpc02.Update = 1;
+	mpc01.Enable = 1; 
+	mpc01.Update = 1;
 
     for (i = 0; i < 400; i++) {
 		f0y[i] = s; s = a * s + b; 
 	}   /* s0 = 0, s1 = b, ... */
 
-	mpc02.Parameter.OutRespAct0 = f0y; /* link na model dynamiky (prechodová charakteristika) */
-	mpc02.Parameter.DistRespAct0 = f0z; /* link na model dynamiky rušenia(prechodová charakteristika) */
+	mpc01.Parameter.OutRespAct0 = f0y; /* link system dynamics */
+	mpc01.Parameter.DistRespAct0 = f0z; 
 	
-	mpc02.Parameter.CycleFactor = 1;           /* celé číslo, 1 = regulátor beží v rovnakej cyklickej triede, v akej bola nameraná PCH */
-	mpc02.Parameter.OutSamplesMerge = 1; 	/* 1 = nezlučovať vzorky v riadiacom horizonte */
+	mpc01.Parameter.CycleFactor = 1;         
+	mpc01.Parameter.OutSamplesMerge = 1; 	
 
-	mpc02.Parameter.PredictionHorizon = 30;
-	mpc02.Parameter.ControlHorizon    = 5;
-	mpc02.Parameter.OutMoveSuppression = 0.8;
-	mpc02.Parameter.WeightError        = 0.5;
-	mpc02.Parameter.OutMax = 32700.0;  
-	mpc02.Parameter.OutMin = -32700.0;
-	mpc02.Parameter.OutDeltaMax = 400.0; 
-	mpc02.Parameter.OutDeltaMin = 400.0;
+	mpc01.Parameter.PredictionHorizon = 30;
+	mpc01.Parameter.ControlHorizon    = 5;
+	mpc01.Parameter.OutMoveSuppression = 0.8;
+	mpc01.Parameter.WeightError        = 0.5;
+	mpc01.Parameter.OutMax = 32700.0;  
+	mpc01.Parameter.OutMin = -32700.0;
+	mpc01.Parameter.OutDeltaMax = 400.0; 
+	mpc01.Parameter.OutDeltaMin = 400.0;
 
-	mpc02.SetValue     = SetTrajectory;    /* array of references */
-	mpc02.ActValue     = y;                /* measured variable */
-	mpc02.OutReference = u;                /* actual control action from the previous cycle */
-	MTMpcSisoMulti(&mpc02);
-	mpc02.Update = 0;
-	u = mpc02.Out;
+	mpc01.SetValue     = SetTrajectory;    /* array of references */
+	mpc01.ActValue     = y;                /* measured variable */
+	mpc01.OutReference = u;                /* actual control action from the previous cycle */
+	MTMpcSisoLite(&mpc01);
+	mpc01.Update = 0;
+	u = mpc01.Out;
 }
 ```
 
@@ -172,10 +172,10 @@ void _CYCLIC ProgramCyclic(void)
 	}
 
    /* controller */
-	mpc02.ActValue     = y;
-	mpc02.OutReference = u;
-	MTMpcSisoMulti(&mpc02);
-	u = mpc02.Out;
+	mpc01.ActValue     = y;
+	mpc01.OutReference = u;
+	MTMpcSisoLite(&mpc01);
+	u = mpc01.Out;
 
 	/* simulated process */
 	y = a * y + b * u;
